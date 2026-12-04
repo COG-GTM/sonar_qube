@@ -112,7 +112,7 @@ To get a local copy up and running, please follow these simple steps.
 Here is what you need to be able to run Cal.com.
 
 - Node.js 20 (the version pinned in `.nvmrc`)
-- Yarn 1.22 or newer (it hands off to the repo's checked-in Yarn 3.4.1 release; older Yarn 1.x ignores it). If `yarn` is not installed, run `corepack enable` (ships with Node.js; needs write access to Node's install directory) or `npm install -g yarn`
+- Yarn: any recent `yarn` hands off to the repo's checked-in Yarn 3.4.1 release, so `yarn --version` inside the project folder should print `3.4.1`. If `yarn` is not installed or prints something else, run `corepack enable` (ships with Node.js; needs write access to Node's install directory) or `npm install -g yarn`
 - PostgreSQL (Version: >=13.x), or Docker and Docker Compose to run it for you with `yarn dx`
 
 > If you want to enable any of the available integrations, you may want to obtain additional credentials for each one. More details on this can be found below under the [integrations section](#integrations).
@@ -151,7 +151,7 @@ Here is what you need to be able to run Cal.com.
 
    You can install nvm from [here](https://github.com/nvm-sh/nvm).
 
-4. Install packages with yarn. If the `yarn` command is not found, or older than 1.22, run `corepack enable` first (or `npm install -g yarn`)
+4. Install packages with yarn. If `yarn` is not found or `yarn --version` does not print `3.4.1`, run `corepack enable` first (or `npm install -g yarn`)
 
    ```sh
    yarn
