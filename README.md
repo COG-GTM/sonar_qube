@@ -111,9 +111,9 @@ To get a local copy up and running, please follow these simple steps.
 
 Here is what you need to be able to run Cal.com.
 
-- Node.js (Version: >=18.x)
-- PostgreSQL (Version: >=13.x)
-- Yarn _(recommended)_
+- Node.js 20 (the version pinned in `.nvmrc`)
+- Yarn: any recent `yarn` hands off to the repo's checked-in Yarn 3.4.1 release, so `yarn --version` inside the project folder should print `3.4.1`. If `yarn` is not installed or prints something else, run `corepack enable` (ships with Node.js; needs write access to Node's install directory) or `npm install -g yarn`
+- PostgreSQL (Version: >=13.x), or Docker and Docker Compose to run it for you with `yarn dx`
 
 > If you want to enable any of the available integrations, you may want to obtain additional credentials for each one. More details on this can be found below under the [integrations section](#integrations).
 
@@ -121,34 +121,22 @@ Here is what you need to be able to run Cal.com.
 
 ### Setup
 
-1. Clone the repo into a public GitHub repository (or fork https://github.com/calcom/cal.com/fork). If you plan to distribute the code, keep the source code public to comply with [AGPLv3](https://github.com/calcom/cal.com/blob/main/LICENSE). To clone in a private repository, [acquire a commercial license](https://cal.com/sales)
+1. Clone the repo into a public GitHub repository (or fork https://github.com/COG-GTM/sonar_qube/fork). If you plan to distribute the code, keep the source code public to comply with [AGPLv3](https://github.com/calcom/cal.com/blob/main/LICENSE). To clone in a private repository, [acquire a commercial license](https://cal.com/sales)
 
    ```sh
-   git clone https://github.com/calcom/cal.com.git
+   git clone https://github.com/COG-GTM/sonar_qube.git
    ```
 
-   > If you are on Windows, run the following command on `gitbash` with admin privileges: <br> > `git clone -c core.symlinks=true https://github.com/calcom/cal.com.git` <br>
+   > If you are on Windows, run the following command on `gitbash` with admin privileges: <br> > `git clone -c core.symlinks=true https://github.com/COG-GTM/sonar_qube.git` <br>
    > See [docs](https://cal.com/docs/how-to-guides/how-to-troubleshoot-symbolic-link-issues-on-windows#enable-symbolic-links) for more details.
 
 2. Go to the project folder
 
    ```sh
-   cd cal.com
+   cd sonar_qube
    ```
 
-3. Install packages with yarn
-
-   ```sh
-   yarn
-   ```
-
-4. Set up your `.env` file
-
-   - Duplicate `.env.example` to `.env`
-   - Use `openssl rand -base64 32` to generate a key and add it under `NEXTAUTH_SECRET` in the `.env` file.
-   - Use `openssl rand -base64 32` to generate a key and add it under `CALENDSO_ENCRYPTION_KEY` in the `.env` file.
-
-5. Setup Node
+3. Setup Node
    If your Node version does not meet the project's requirements as instructed by the docs, "nvm" (Node Version Manager) allows using Node at the version required by the project:
 
    ```sh
@@ -162,6 +150,18 @@ Here is what you need to be able to run Cal.com.
    ```
 
    You can install nvm from [here](https://github.com/nvm-sh/nvm).
+
+4. Install packages with yarn. If `yarn` is not found or `yarn --version` does not print `3.4.1`, run `corepack enable` first (or `npm install -g yarn`)
+
+   ```sh
+   yarn
+   ```
+
+5. Set up your `.env` file
+
+   - Duplicate `.env.example` to `.env`
+   - Use `openssl rand -base64 32` to generate a key and add it under `NEXTAUTH_SECRET` in the `.env` file.
+   - Use `openssl rand -base64 32` to generate a key and add it under `CALENDSO_ENCRYPTION_KEY` in the `.env` file.
 
 #### Quick start with `yarn dx`
 
@@ -205,7 +205,7 @@ for Logger level to be set at info, for example.
 
 2. This will open a fully configured workspace in your browser with all the necessary dependencies already installed.
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/calcom/cal.com)
+[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/COG-GTM/sonar_qube)
 
 #### Manual setup
 
