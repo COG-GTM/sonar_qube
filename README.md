@@ -279,8 +279,9 @@ for Logger level to be set at info, for example.
    ```
 
 1. Click on the `User` model to add a new user record.
-1. Fill out the fields `email`, `username`, `password`, and set `metadata` to empty `{}` (remembering to encrypt your password with [BCrypt](https://bcrypt-generator.com/)) and click `Save 1 Record` to create your first user.
+1. Fill out the fields `email` and `username`, set `metadata` to empty `{}`, and click `Save 1 change` to create your first user. Leave `password` empty: it is a link to the separate `UserPassword` model, not a text field. Note the new user's `id`.
    > New users are set on a `TRIAL` plan by default. You might want to adjust this behavior to your needs in the `packages/prisma/schema.prisma` file.
+1. Open the `UserPassword` model and add a record: set `hash` to your password encrypted with [BCrypt](https://bcrypt-generator.com/) and `userId` to the new user's `id`, then click `Save 1 change`.
 1. Open a browser to [http://localhost:3000](http://localhost:3000) and login with your just created, first user.
 
 ##### Approach 2
